@@ -1,0 +1,55 @@
+{
+    "Institution": {
+        "Name": "Example State College",
+        "PrimaryDomain": "example.edu",
+        "AliasDomain": "examplestate.edu",
+        "OnMicrosoftDomain": "example.onmicrosoft.com",
+        "InternalDomain": "example.lan"
+    },
+    "ActiveDirectory": {
+        "DomainController": "dc.example.lan",
+        "StudentOU": "OU=Student Accounts,OU=Users,DC=example,DC=lan",
+        "EmployeeOU": "OU=Employee Accounts,OU=Users,DC=example,DC=lan",
+        "RequiredGroups": [
+            "Student Users",
+            "Wireless Students",
+            "M365 A3 for Students use benefit"
+        ],
+        "StudentDescription": "Student",
+        "EmployeeAliasFormat": "firstname.lastname",
+        "StudentAliasFormat": "samaccountname"
+    },
+    "AzureAD": {
+        "ConnectServer": "aadc.example.lan",
+        "TenantIdEnvVar": "AZURE_TENANT_ID",
+        "ClientIdEnvVar": "AZURE_CLIENT_ID",
+        "ClientSecretEnvVar": "AZURE_CLIENT_SECRET"
+    },
+    "Paths": {
+        "IncomingDirectory": "C:\\Scripts\\incoming",
+        "BackupDirectory": "C:\\Scripts\\incoming\\backup",
+        "ErrorDirectory": "C:\\Scripts\\incoming\\errors",
+        "MetricsOutputPath": "C:\\Program Files\\windows_exporter\\textfile_inputs\\queue_metrics.prom",
+        "LogDirectory": "C:\\Scripts\\logs"
+    },
+    "Monitoring": {
+        "UptimeKumaPushUrl": "",
+        "MetricPrefix": "user_provisioning",
+        "ProcessName": "powershell.exe",
+        "ProcessCommandLineMatch": "*UserProvisioningPipeline*"
+    },
+    "CSV": {
+        "RequiredHeaders": ["UserName", "BirthDate", "FirstName", "LastName", "StudentID", "MobilePhone"],
+        "StudentIdField": "StudentID",
+        "UsernameField": "UserName"
+    },
+    "EventLog": {
+        "Source": "UserProvisioningScript",
+        "LogName": "Application"
+    },
+    "ScheduledTask": {
+        "MetricsTaskName": "Export-QueueMetrics",
+        "MetricsIntervalMinutes": 2,
+        "ProvisioningPollSeconds": 5
+    }
+}
